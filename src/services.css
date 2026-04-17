@@ -1,0 +1,84 @@
+.services-hero {
+  min-height: 90vh;
+  background: linear-gradient(135deg, #6610f2, #20c997);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fade Animations */
+.fade-in {
+  animation: fadeIn 1.2s ease-in-out forwards;
+}
+
+.fade-in-delay {
+  animation: fadeIn 2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Shapes */
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape1 {
+  width: 120px;
+  height: 120px;
+  top: 15%;
+  left: 10%;
+}
+
+.shape2 {
+  width: 180px;
+  height: 180px;
+  bottom: 15%;
+  right: 10%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Service Cards */
+.service-card {
+  background: white;
+  border-radius: 15px;
+  transition: 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  background: linear-gradient(135deg, #0d6efd, #20c997);
+  color: white;
+}
+
+.service-icon {
+  font-size: 40px;
+}
+
+/* Process Section */
+.process-section {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.process-step {
+  transition: 0.4s ease;
+}
+
+.process-step:hover {
+  transform: scale(1.1);
+}

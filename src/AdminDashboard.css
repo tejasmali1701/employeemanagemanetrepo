@@ -1,0 +1,70 @@
+.admin-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+  animation: fadeInPage 1s ease-in;
+}
+
+/* Page Animation */
+@keyframes fadeInPage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Dashboard Title */
+.dashboard-title {
+  font-weight: bold;
+  font-size: 32px;
+  color: #2c3e50;
+  animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* STAT CARDS */
+.stat-card {
+  color: white;
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.4s, box-shadow 0.4s;
+  animation: zoomIn 0.8s ease forwards;
+}
+
+.stat-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-blue {
+  background: linear-gradient(45deg, #2193b0, #6dd5ed);
+}
+
+.bg-gradient-green {
+  background: linear-gradient(45deg, #56ab2f, #a8e063);
+}
+
+.bg-gradient-orange {
+  background: linear-gradient(45deg, #ff8008, #ffc837);
+}
+
+.bg-gradient-purple {
+  background: linear-gradient(45deg, #8e2de2, #4a00e0);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+  transform: scale(1.02);
+}

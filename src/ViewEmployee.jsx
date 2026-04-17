@@ -45,8 +45,7 @@ export default function ViewEmployee()
   }, [reload]);
 
   const deleteemp = (id) => {
-    axios
-      .delete(`http://localhost:8080/deletebyid?empid=${id}`)
+    axios.delete(`http://localhost:8080/deletbyid?id=${id}`)
       .then((res) => {
         alert(res.data);
         setreload(!reload);
@@ -55,7 +54,7 @@ export default function ViewEmployee()
 
   const handleprofile = (e) => {
     const file = e.target.files[0];
-    const filepath = URL.createObjectURL(file); // live preview
+    let filepath=`./img/${file.name}`;
     setProfile(filepath);
   };
 
@@ -116,25 +115,26 @@ export default function ViewEmployee()
       });
   };
 
-  // const searchemployee = () => {
-  //   let url = "";
-  //   if (searchby === "fname") url = `http://localhost:8080/findbyfname?fname=${keyword}`;
-  //   else if (searchby === "lname") url = `http://localhost:8080/findbylname?lname=${keyword}`;
-  //   else if (searchby === "department") url = `http://localhost:8080/findbydept?dept=${keyword}`;
-  //   else url = `http://localhost:8080/findbydesig?desig=${keyword}`;
+  const searchemployee = () => {
+    let url = "";
+    if (searchby === "fname") url = `http://localhost:8080/findbyfname?fname=${keyword}`;
+    else if (searchby === "lname") url = `http://localhost:8080/findbylname?lname=${keyword}`;
+    else if (searchby === "department") url = `http://localhost:8080/findbydept?dept=${keyword}`;
+    else url = `http://localhost:8080/findbydesig?desig=${keyword}`;
 
-  //   axios.get(url).then((res) => {
-  //     if (res.data.length === 0) {
-  //       alert(`No record found for ${searchby}`);
-  //       setsearchresult([]);
-  //     } else setsearchresult(res.data);
-  //   });
-  // };
+    axios.get(url).then((res) => {
+      if (res.data.length === 0) {
+        alert(`No record found for ${searchby}`);
+        setsearchresult([]);
+        
+      } else setsearchresult(res.data);
+    });
+  };
 
   return (
     <div className="container my-4">
-      {/* Search Section */}
-      {/* <div className="d-flex flex-wrap gap-2 mb-4 align-items-center">
+      {/* Search Section */} 
+       <div className="d-flex flex-wrap gap-2 mb-4 align-items-center">
         <label>Search By:</label>
         <select onChange={(e) => setsearchby(e.target.value)} className="form-select w-auto">
           <option value="">Select</option>
@@ -156,7 +156,7 @@ export default function ViewEmployee()
             </button>
           </>
         )}
-      </div> */}
+      </div>
 
       {/* Employee Cards */}
       <div className="row">

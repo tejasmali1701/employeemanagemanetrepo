@@ -1,0 +1,82 @@
+/* Main Navbar Background */
+.custom-navbar {
+  background: linear-gradient(90deg, #8e2de2, #4a00e0);
+  padding: 12px 20px;
+  animation: fadeInNav 1s ease-in;
+}
+
+/* Navbar Fade Animation */
+@keyframes fadeInNav {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo Styling */
+.logo-text {
+  font-weight: bold;
+  font-size: 22px;
+  color: white !important;
+  transition: transform 0.4s ease;
+}
+
+.logo-text:hover {
+  transform: rotate(-5deg) scale(1.1);
+}
+
+/* Nav Links */
+.nav-animated {
+  color: white !important;
+  font-weight: 500;
+  position: relative;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+/* Underline Animation */
+.nav-animated::after {
+  content: "";
+  position:absolute;
+  width: 0%;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  background: #ffc107;
+  transition: width 0.5s ease;
+}
+
+.nav-animated:hover::after {
+  width: 100%;
+}
+
+.nav-animated:hover {
+  color: #ffc107 !important;
+}
+
+/* Search Button */
+.btn-search {
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-search:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Search Box */
+.search-box input {
+  border-radius: 20px;
+}
+
+/* Toggler */
+.custom-toggler {
+  border: none;
+  outline: none;
+}
+
+/* Responsive Menu Animation */
+.navbar-collapse {
+  transition: all 0.5s ease-in-out;
+}

@@ -1,7 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './addEmployee.css'
 import axios from 'axios';
 export default function Addemployee() {
+ 
+  
   let [fname, setFname] = useState("");
   let [mname, setMname] = useState("");
   let [lname, setLname] = useState("");
